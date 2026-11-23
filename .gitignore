@@ -1,0 +1,32 @@
+# 大数据与模型权重不进仓库
+data/*
+!data/tokenizer/
+data/tokenizer/*
+!data/tokenizer/char16k.json
+models/
+.venv/
+_rev/
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+
+# 训练产物：只保留最终验收那一份的元信息
+runs/*
+!runs/scratch700e_sft/
+runs/scratch700e_sft/*
+!runs/scratch700e_sft/args.json
+!runs/scratch700e_sft/metrics.jsonl
+!runs/pretrain20/
+runs/pretrain20/*
+!runs/pretrain20/args.json
+!runs/pretrain20/metrics.jsonl
+
+# 日志、临时输出
+*.log
+*.err.log
+_chat*.txt
+_ood30*.txt
+_audit_out*.json
+_ontopic*.json
+*.tmp

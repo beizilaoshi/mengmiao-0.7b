@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<title>筑梦喵</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="me">
+      <img class="avatar-big" src="assets/mascot-wave.png" alt="梦喵">
+      <div class="me-name">筑梦喵</div>
+      <div class="me-sub">杯艺萱的女儿 · 筑梦社的吉祥物</div>
+      <div class="status on" id="status"><span class="dot"></span><span id="statusText">醒着 · step 25200</span></div>
+        <div class="life" id="life"><div>她有点低落 · 现在 傍晚 17:39</div><div>今天陪你说了 244 句 · 一起第 1 天</div><div>上次你们聊到：今天快递到了，放在驿站</div></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="memory">记忆</button>
+      <button class="tab" data-tab="diary">日记</button>
+      <button class="tab" data-tab="about">关于</button>
+    </div>
+
+    <div class="pane" id="pane-memory">
+      <div class="pane-head">
+        <span>她记得的事</span>
+        <button class="mini" id="clearMem">全部忘掉</button>
+      </div>
+      <div class="mem-list" id="memList"><div class="mem-item"><span class="txt">名字：林默</span><button class="del" title="忘掉">×</button></div><div class="mem-item"><span class="txt">在做：画画</span><button class="del" title="忘掉">×</button></div></div>
+      <div class="pane-head mem-sub">最近听你说</div>
+      <div class="mem-list" id="epList"><div class="mem-item"><span class="txt">今天快递到了，放在驿站</span><button class="del" title="忘掉">×</button></div><div class="mem-item"><span class="txt">今天下雨了，你干嘛呢</span><button class="del" title="忘掉">×</button></div><div class="mem-item"><span class="txt">我最近老是掉头发</span><button class="del" title="忘掉">×</button></div><div class="mem-item"><span class="txt">我室友昨天把我冰箱里的酸奶喝了</span><button class="del" title="忘掉">×</button></div><div class="mem-item"><span class="txt">下班了，今天地铁特别挤</span><button class="del" title="忘掉">×</button></div><div class="mem-item"><span class="txt">我今天特别累，什么都不想干</span><button class="del" title="忘掉">×</button></div><div class="mem-item"><span class="txt">今天什么都没有干</span><button class="del" title="忘掉">×</button></div><div class="mem-item"><span class="txt">我妈让我回家过年</span><button class="del" title="忘掉">×</button></div></div>
+    </div>
+
+    <div class="pane hidden" id="pane-diary">
+      <div class="pane-head"><span>她写下的日子</span></div>
+      <div class="mem-list" id="diaryList"><div class="mem-item">2026-11-03  今天他和人家说「你叫什么名字」，人家记着这句话。</div><div class="mem-item">2026-11-02  今天他和人家说「我今天好累，但见到你就开心了」，人家记着这句话。</div></div>
+    </div>
+
+    <div class="pane hidden" id="pane-about">
+      <p class="about-line">她是自己在 100M / 200M 上从零训出来的小模型，不联网、不上传，只在这台电脑里陪你。</p>
+      <p class="about-line">记忆存在 <code>data/memory/</code> 的 JSON 里，随时能看、能删。</p>
+      <p class="about-line dim" id="modelInfo">模型 runs/sft26/best.pt · 185.6M 参数 · cuda · step 25200</p>
+      <p class="love">I love 梦喵</p>
+    </div>
+
+    <div class="foot">
+      <label class="row">语气
+        <input type="range" id="temp" min="0.4" max="1.1" step="0.05" value="0.75">
+        <b id="tempVal">0.75</b>
+      </label>
+      <label class="row">最长
+        <input type="range" id="maxLen" min="20" max="160" step="10" value="90">
+        <b id="maxLenVal">90</b>
+      </label>
+      <button class="mini wide" id="newChat">重新开始</button>
+    </div>
+  </aside>
+
+  <main class="chat">
+    <header class="topbar">
+      <img class="avatar-sm" src="assets/mascot-sakura.png" alt="梦喵">
+      <div>
+        <div class="title">梦喵</div>
+        <div class="sub" id="sub">醒着 · 185.6M</div>
+      </div>
+    </header>
+
+    <div class="messages" id="messages"><div class="msg bot"><img class="face" src="assets/mascot-sakura.png"><div class="bubble">（歪头）你回来啦喵，今天过得怎么样呀？</div></div></div>
+
+    <form class="composer" id="composer">
+      <textarea id="input" rows="1" placeholder="跟梦喵说点什么……（Enter 发送，Shift+Enter 换行）"></textarea>
+      <button type="submit" id="send">说</button>
+    </form>
+  </main>
+</div>
+<script src="renderer.js"></script>
+
+
+</body></html>

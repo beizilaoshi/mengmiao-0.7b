@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>筑梦喵</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="me">
+      <img class="avatar-big" src="assets/mascot-wave.png" alt="梦喵" />
+      <div class="me-name">筑梦喵</div>
+      <div class="me-sub">杯艺萱的女儿 · 筑梦社的吉祥物</div>
+      <div class="status" id="status"><span class="dot"></span><span id="statusText">正在唤醒梦喵…</span></div>
+        <div class="life" id="life"></div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="memory">记忆</button>
+      <button class="tab" data-tab="diary">日记</button>
+      <button class="tab" data-tab="about">关于</button>
+    </div>
+
+    <div class="pane" id="pane-memory">
+      <div class="pane-head">
+        <span>她记得的事</span>
+        <button class="mini" id="clearMem">全部忘掉</button>
+      </div>
+      <div class="mem-list" id="memList"></div>
+      <div class="pane-head mem-sub">最近听你说</div>
+      <div class="mem-list" id="epList"></div>
+    </div>
+
+    <div class="pane hidden" id="pane-diary">
+      <div class="pane-head"><span>她写下的日子</span></div>
+      <div class="mem-list" id="diaryList"></div>
+    </div>
+
+    <div class="pane hidden" id="pane-about">
+      <p class="about-line">她是自己在 100M / 200M 上从零训出来的小模型，不联网、不上传，只在这台电脑里陪你。</p>
+      <p class="about-line">记忆存在 <code>data/memory/</code> 的 JSON 里，随时能看、能删。</p>
+      <p class="about-line dim" id="modelInfo"></p>
+      <p class="love">I love 梦喵</p>
+    </div>
+
+    <div class="foot">
+      <label class="row">语气
+        <input type="range" id="temp" min="0.4" max="1.1" step="0.05" value="0.75" />
+        <b id="tempVal">0.75</b>
+      </label>
+      <label class="row">最长
+        <input type="range" id="maxLen" min="20" max="160" step="10" value="90" />
+        <b id="maxLenVal">90</b>
+      </label>
+      <button class="mini wide" id="newChat">重新开始</button>
+    </div>
+  </aside>
+
+  <main class="chat">
+    <header class="topbar">
+      <img class="avatar-sm" src="assets/mascot-sakura.png" alt="梦喵" />
+      <div>
+        <div class="title">梦喵</div>
+        <div class="sub" id="sub">在呢，慢慢说喵</div>
+      </div>
+    </header>
+
+    <div class="messages" id="messages"></div>
+
+    <form class="composer" id="composer">
+      <textarea id="input" rows="1" placeholder="跟梦喵说点什么……（Enter 发送，Shift+Enter 换行）"></textarea>
+      <button type="submit" id="send">说</button>
+    </form>
+  </main>
+</div>
+<script src="renderer.js"></script>
+</body>
+</html>

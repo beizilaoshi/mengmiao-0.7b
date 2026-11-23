@@ -1,0 +1,15 @@
+﻿# 自研 0.7B 主链路
+torch>=2.6
+numpy
+tokenizers
+jieba
+
+# 语料处理（可选）
+pyarrow
+zstandard
+
+# Qwen + LoRA 旁路（可选，跑 qwen_sft.py 才需要）
+transformers>=4.44
+peft>=0.13
+accelerate
+bitsandbytes

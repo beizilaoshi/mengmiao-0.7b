@@ -1,0 +1,162 @@
+:root {
+  --pink: #f6a7bd;
+  --pink-deep: #e2738f;
+  --pink-soft: #fde6ec;
+  --ink: #4a3b40;
+  --ink-soft: #8a767d;
+  --paper: #fffafb;
+  --line: #f3dbe2;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(120% 90% at 10% 0%, #fff3f7 0%, #fdeef3 40%, #f8e7f0 100%);
+  overflow: hidden;
+}
+
+.app { display: flex; height: 100%; }
+
+/* ---------------- 左侧 ---------------- */
+.side {
+  width: 268px;
+  flex: 0 0 268px;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 16px 14px;
+  background: linear-gradient(180deg, #fff8fa 0%, #fdeef4 100%);
+  border-right: 1px solid var(--line);
+}
+
+.me { text-align: center; }
+.avatar-big {
+  width: 96px; height: 96px; object-fit: contain; border-radius: 50%;
+  background: var(--pink-soft);
+  box-shadow: 0 6px 18px rgba(226, 115, 143, .18);
+}
+.me-name { margin-top: 8px; font-size: 17px; font-weight: 700; letter-spacing: .5px; }
+.me-sub { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+
+.status {
+  margin: 10px auto 0; display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; color: var(--ink-soft);
+  background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px;
+}
+.dot { width: 7px; height: 7px; border-radius: 50%; background: #d9c3ca; }
+.status.on .dot { background: #67c08a; box-shadow: 0 0 0 3px rgba(103,192,138,.15); }
+
+.tabs { display: flex; gap: 6px; margin: 16px 0 10px; }
+.tab {
+  flex: 1; border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+  border-radius: 10px; padding: 6px 0; font-size: 12px; cursor: pointer;
+}
+.tab.active { background: var(--pink); border-color: var(--pink); color: #fff; font-weight: 700; }
+
+.pane { flex: 1; overflow: auto; min-height: 0; }
+.pane.hidden { display: none; }
+.pane-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-size: 12px; color: var(--ink-soft); margin: 6px 0 6px;
+}
+.mem-sub { margin-top: 14px; }
+
+.mem-list { display: flex; flex-direction: column; gap: 6px; }
+.mem-item {
+  background: #fff; border: 1px solid var(--line); border-radius: 10px;
+  padding: 7px 9px; font-size: 12px; line-height: 1.45;
+  display: flex; align-items: flex-start; gap: 6px; justify-content: space-between;
+}
+.mem-item .txt { flex: 1; word-break: break-all; }
+.mem-item .del {
+  border: 0; background: transparent; color: #cfa6b0; cursor: pointer; font-size: 13px; padding: 0 2px;
+}
+.mem-item .del:hover { color: var(--pink-deep); }
+.empty { font-size: 12px; color: #bda6ad; padding: 8px 2px; }
+
+.about-line { font-size: 12px; line-height: 1.7; color: var(--ink-soft); margin: 0 0 10px; }
+.about-line code { background: var(--pink-soft); border-radius: 4px; padding: 1px 4px; }
+.about-line.dim { color: #b7a3a9; font-size: 11px; }
+.love { text-align: center; color: var(--pink-deep); font-size: 12px; margin-top: 18px; letter-spacing: .6px; }
+
+.foot { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 8px; }
+.row { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--ink-soft); margin-bottom: 6px; }
+.row input[type=range] { flex: 1; accent-color: var(--pink); }
+.row b { width: 30px; text-align: right; color: var(--ink); font-weight: 600; }
+
+.mini {
+  border: 1px solid var(--line); background: #fff; color: var(--ink-soft);
+  border-radius: 8px; font-size: 11px; padding: 3px 8px; cursor: pointer;
+}
+.mini:hover { border-color: var(--pink); color: var(--pink-deep); }
+.mini.wide { width: 100%; padding: 7px 0; margin-top: 4px; }
+
+/* ---------------- 聊天区 ---------------- */
+.chat { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+.topbar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 22px; border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, .72); backdrop-filter: blur(6px);
+}
+.avatar-sm { width: 32px; height: 32px; border-radius: 50%; background: var(--pink-soft); object-fit: contain; }
+.title { font-size: 14px; font-weight: 700; }
+.sub { font-size: 11px; color: var(--ink-soft); }
+
+.messages {
+  flex: 1; overflow: auto; padding: 22px 26px 8px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+
+.msg { display: flex; gap: 10px; max-width: 78%; }
+.msg .bubble {
+  padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.65;
+  white-space: pre-wrap; word-break: break-word;
+  box-shadow: 0 2px 8px rgba(120, 70, 85, .05);
+}
+.msg.bot { align-self: flex-start; }
+.msg.bot .bubble {
+  background: #fff; border: 1px solid var(--line);
+  border-top-left-radius: 6px;
+}
+.msg.me { align-self: flex-end; flex-direction: row-reverse; }
+.msg.me .bubble {
+  background: linear-gradient(135deg, #f9b9c9, #f19cb4); color: #fff;
+  border-top-right-radius: 6px;
+}
+.msg .face { width: 30px; height: 30px; border-radius: 50%; object-fit: contain; background: var(--pink-soft); flex: 0 0 30px; }
+.typing .bubble { color: var(--ink-soft); }
+
+.composer {
+  display: flex; gap: 10px; align-items: flex-end;
+  padding: 12px 22px 18px;
+}
+.composer textarea {
+  flex: 1; resize: none; border: 1px solid var(--line); border-radius: 14px;
+  padding: 11px 14px; font-size: 14px; line-height: 1.5; color: var(--ink);
+  background: #fff; outline: none; max-height: 140px;
+  font-family: inherit;
+}
+.composer textarea:focus { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(246, 167, 189, .18); }
+.composer button {
+  border: 0; border-radius: 14px; padding: 11px 22px; cursor: pointer;
+  background: linear-gradient(135deg, #f6a7bd, #e2738f); color: #fff;
+  font-size: 14px; font-weight: 700; letter-spacing: 2px;
+}
+.composer button:disabled { opacity: .55; cursor: default; }
+
+.welcome { margin: 6px 0 4px; font-size: 12px; color: #b8a2a9; text-align: center; }
+
+
+.life {
+  margin: 8px 0 2px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.55);
+  color: #6b5a63;
+  font-size: 12px;
+  line-height: 1.6;
+}

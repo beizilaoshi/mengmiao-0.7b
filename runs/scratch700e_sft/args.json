@@ -1,0 +1,29 @@
+{
+  "preset": "mengmiao-700m",
+  "init": "runs/pretrain20/best.pt",
+  "persona_data": "data/persona/mix34_train.jsonl",
+  "persona_valid": "data/persona/mix11_valid.jsonl",
+  "lccc_files": [
+    "E:\\不重要\\mengmiao_archive\\data\\raw\\lccc_base_train.jsonl.gz"
+  ],
+  "lccc_dialogs": 3000,
+  "persona_repeat": 1,
+  "out_dir": "runs/scratch700e_sft",
+  "epochs": 0.32,
+  "batch_size": 8,
+  "lr": 5e-06,
+  "min_lr": 1e-06,
+  "warmup": 100,
+  "max_len": 320,
+  "seed": 42,
+  "resume": null,
+  "log_every": 5,
+  "eval_every": 150,
+  "save_every": 150,
+  "compile": false,
+  "opt8bit": true,
+  "grad_ckpt": true,
+  "bf16_params": false,
+  "device": "cuda",
+  "job": "sft"
+}

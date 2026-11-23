@@ -1,0 +1,13 @@
+﻿import fs from "node:fs";
+const t = await (await fetch("http://127.0.0.1:9333/json")).json();
+const page = t.find(x => x.type === "page");
+const ws = new WebSocket(page.webSocketDebuggerUrl);
+let id = 0;
+const pending = new Map();
+const call = (method, params = {}) => new Promise(res => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params })); });
+ws.onmessage = (e) => { const d = JSON.parse(e.data); if (pending.has(d.id)) { pending.get(d.id)(d.result); pending.delete(d.id); } };
+await new Promise(r => ws.onopen = r);
+const shot = await call("Page.captureScreenshot", { format: "png" });
+fs.writeFileSync("D:/mengmiaoAI/app/screenshot.png", Buffer.from(shot.data, "base64"));
+console.log("saved", fs.statSync("D:/mengmiaoAI/app/screenshot.png").size);
+ws.close();
