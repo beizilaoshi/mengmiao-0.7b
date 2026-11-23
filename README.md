@@ -1,4 +1,4 @@
-﻿# 梦喵AI 0.7B · Mengmiao 0.7B
+# 梦喵AI 0.7B · Mengmiao 0.7B
 
 > 一个 **698M 参数、从零训练** 的中文闲聊小模型：自研分词器、自己切的语料、随机初始化、预训练 + 人设微调，全部在这台 8GB 显存的单卡上跑完。
 > 角色设定：杯艺萱的女儿、筑梦社的吉祥物，温柔、句尾带「喵」，自称「梦喵 / 人家」。
@@ -138,3 +138,31 @@ _slice*.py           语料切片（分批、跳过已用前缀）
 
 *训练环境：Windows 11 · RTX 5060 8GB · Python 3.13 · PyTorch 2.11+cu128 · bf16*
 
+---
+
+## 八、权重下载与「下次接着训」
+
+**权重（1.35GB，FP32 主权重）**
+
+```
+https://github.com/beizilaoshi/mengmiao-0.7b/releases/download/v0.1.0/mengmiao-0.7b-sft-best.pt
+```
+
+放成 `runs/scratch700e_sft/best.pt` 就能直接起服务；想从它继续跑预训练或再 SFT，把它当 `--init`：
+
+```bash
+# 继续预训练（需要自己切新语料）
+python -X utf8 -m mengmiao.train --preset mengmiao-700m --init runs/scratch700e_sft/best.pt \
+    --data data/pretrain/train.bin --val-data data/pretrain/valid.bin \
+    --slice-len 256 --ctx 256 --batch-size 8 --grad-accum 8 --max-steps 3000 \
+    --lr 3e-5 --min-lr 2e-6 --opt8bit --grad-ckpt --bf16-params --compile --out-dir runs/pretrain_next
+
+# 再来一轮人设 SFT（注意：600 步是拐点，别训满）
+python -X utf8 -m mengmiao.sft --preset mengmiao-700m --init runs/scratch700e_sft/best.pt \
+    --persona-data data/persona/mix34_train.jsonl --persona-valid data/persona/mix11_valid.jsonl \
+    --lccc-dialogs 3000 --epochs 0.32 --lr 5e-6 --min-lr 1e-6 --batch-size 8 --max-len 320 \
+    --opt8bit --grad-ckpt --out-dir runs/sft_next
+```
+
+训练元信息（每一步的 loss / val）都在仓库里：`runs/pretrain20/metrics.jsonl`、`runs/scratch700e_sft/metrics.jsonl`。
+人设数据构造脚本：`_mix32.py`、`_mix20.py`、`_slice20.py`（后两个依赖 `data/raw` 下的原始 jsonl.gz，需自行下载 LCCC / PersonaChat / 微博对话）。
