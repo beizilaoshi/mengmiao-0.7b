@@ -78,6 +78,11 @@ cd app && npm install && npm start
 python -X utf8 -m mengmiao.slices --slice-len 256 --lccc data/raw/lccc_large.jsonl.gz \
     --max-tokens 600000000 --out data/pretrain/slice256.bin
 
+# 拆分训练集和验证集（每条切片含 256 个 token）
+# 警告：脚本会覆盖同目录下已有的 train.bin、valid.bin，成功后删除输入切片文件。
+# 运行前先备份 slice256.bin 及已有的 train.bin、valid.bin。
+python -X utf8 _split12.py data/pretrain/slice256.bin 40000
+
 # 预训练（8GB 卡上的实测配方：bs8 × accum8 = 16K token/步，4.3K tok/s）
 python -X utf8 -m mengmiao.train --preset mengmiao-700m \
     --data data/pretrain/train.bin --val-data data/pretrain/valid.bin \
